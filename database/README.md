@@ -12,4 +12,6 @@ SQL file: [Group08_Watch_Business_Data_Management_System.sql](Group08_Watch_Busi
 
 Database name: watch_business_db
 
+Queries used by the app: [queries.sql](queries.sql)
+
 Tables: user, brand, category, watch, supplier, purchase_order, purchase_item, customer, sale, sale_item, payment, sale_return, warranty, repair

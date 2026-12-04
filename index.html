@@ -10,7 +10,8 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 </head>
 <body>
-<div id="app"><div class="install"><div class="card login" style="text-align:center"><div class="logo big" style="justify-content:center"><b>Watch</b>Shop</div><p class="muted">Loading database…</p></div></div></div>
+<div id="app"><div class="install"><div class="card login" style="text-align:center"><div class="logo big" style="justify-content:center"><b>Watch</b>Shop</div><div class="loader"></div><p class="muted">Loading the database…</p></div></div></div>
+<script src="assets/ui.js"></script>
 <script src="vendor/sql-wasm.js"></script>
 <script src="app.js"></script>
 </body>

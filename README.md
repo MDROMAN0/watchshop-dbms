@@ -10,6 +10,10 @@ Members:
 
 Database (schema + data): [database/Group08_Watch_Business_Data_Management_System.sql](database/Group08_Watch_Business_Data_Management_System.sql)
 
+All SQL queries used by the app: [database/queries.sql](database/queries.sql)
+
+PHP + MySQL source (XAMPP): [php/](php/)
+
 Database name: watch_business_db
 
-Web demo: https://mdroman0.github.io/watchshop-dbms/
+Live UI (GitHub Pages): https://mdroman0.github.io/watchshop-dbms/
