@@ -14,6 +14,10 @@ All SQL queries used by the app: [database/queries.sql](database/queries.sql)
 
 PHP + MySQL source (XAMPP): [php/](php/)
 
+Offline package for XAMPP (with START_WatchShop.bat): [WatchShop_Group08_XAMPP.zip](WatchShop_Group08_XAMPP.zip)
+
+Quick guide (Bangla): [docs/WatchShop_Guide_Bangla.pdf](docs/WatchShop_Guide_Bangla.pdf)
+
 Database name: watch_business_db
 
 Live UI (GitHub Pages): https://mdroman0.github.io/watchshop-dbms/
