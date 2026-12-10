@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WatchShop Quick Guide</title>
-<meta name="claude:search" content="A bilingual Bangla and English quick guide for the WatchShop watch store database system. It shows how to start the app on XAMPP, the logins, and an eight-station route of how data enters MySQL tables with the trigger that fires at each step. Includes features, limits, a five-minute demo script and troubleshooting, with language and dark mode toggles.">
+<meta name="claude:search" content="A bilingual Bangla and English quick guide for the WatchShop watch store database system, with screenshots of each screen. It shows how to start the app on XAMPP, the logins, and an eight-station route of how data enters MySQL tables with the trigger that fires at each step. Includes features, limits, a five-minute demo script and troubleshooting, with language and dark mode toggles.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -70,6 +70,17 @@ ol.demo li{margin:7px 0}
 .alt{background:var(--card);border-block:1px solid var(--line)}
 .links a{color:var(--brass);font-weight:600;overflow-wrap:anywhere}
 footer{color:var(--mut);font-size:14px}
+.walk{display:grid;gap:clamp(28px,4vw,48px);margin-top:8px}
+.shot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
+.shot:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.shot:nth-child(even) .pic{order:2}
+.pic{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--line);background:var(--card)}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:1440/860}
+.cap .n{display:inline-block;font:700 13px "Inter",sans-serif;color:var(--brass);margin-bottom:4px}
+.cap h3{margin:0 0 8px;font:700 21px/1.25 "Inter Tight","Hind Siliguri",sans-serif}
+.cap p{margin:0 0 8px}
+.cap ul{margin:0;padding-left:20px}
+.cap li{margin:3px 0}
+@media(max-width:900px){.shot,.shot:nth-child(even){grid-template-columns:minmax(0,1fr)}.shot:nth-child(even) .pic{order:0}}
 @media(max-width:900px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.hero,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.route{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}table{font-size:14px}}
 </style>
@@ -103,6 +114,12 @@ footer{color:var(--mut);font-size:14px}
   <p class="note"><span class="bn">একটা ঘড়ি সাপ্লায়ার থেকে আসা থেকে রিপোর্ট পর্যন্ত। প্রতিটা ধাপে কোন টেবিলে সারি ঢোকে আর কোন ট্রিগার নিজে থেকে চলে।</span><span class="en">One watch, from the supplier to the reports. At each step: which table gets a row and which trigger runs on its own.</span></p>
   <div class="route" id="route"></div>
   <div class="key"><span><i style="background:var(--line)"></i><span class="bn">টেবিল</span><span class="en">table</span></span><span><i style="background:var(--brass)"></i><span class="bn">ট্রিগার / ভিউ / TRANSACTION</span><span class="en">trigger / view / TRANSACTION</span></span><span><i style="background:var(--coral)"></i><span class="bn">ডেটাবেস যা আটকায়</span><span class="en">what the database blocks</span></span></div>
+</div></section>
+
+<section class="band alt"><div class="in">
+  <h2><span class="bn">স্ক্রিনশটে ধাপে ধাপে</span><span class="en">Step by step, with screenshots</span></h2>
+  <p class="note"><span class="bn">আসল অ্যাপের ছবি। ছবিতে ক্লিক করলে বড় দেখাবে।</span><span class="en">Screens from the real app. Click a picture to open it full size.</span></p>
+  <div class="walk" id="walk"></div>
 </div></section>
 
 <section class="band alt"><div class="in two">
@@ -156,6 +173,19 @@ const route=[
  [T('রিপোর্ট','Reports'),T('কিছু লেখা হয় না; সব JOIN, GROUP BY, SUM দিয়ে এই টেবিলগুলো থেকে।','Nothing is written; everything is JOIN, GROUP BY, SUM over these tables.'),['SELECT'],['v_low_stock'],[],'Admin + Sales']
 ];
 document.getElementById('route').innerHTML=route.map(r=>`<div class="st"><h3>${r[0]}</h3><p>${r[1]}</p><div class="tb">${r[2].map(x=>`<span>${x}</span>`).join('')}${r[3].map(x=>`<span class="tr">${x}</span>`).join('')}${r[4].map(x=>`<span class="no">✕ ${x}</span>`).join('')}</div><div class="who">${r[5]}</div></div>`).join('');
+const walk=[
+ ['01_login',T('লগইন','Log in'),T('ইমেইল আর পাসওয়ার্ড দিয়ে ঢুকুন। পাসওয়ার্ড ডেটাবেসে hash করে রাখা (<code>password_hash</code>)।','Sign in with email and password. Passwords are stored hashed in the database (<code>password_hash</code>).'),[T('Admin: সব কাজ','Admin: everything'),T('Salesperson: বিক্রয়, পেমেন্ট, রিটার্ন, মেরামত','Salesperson: sales, payments, returns, repairs')]],
+ ['02_dashboard',T('ড্যাশবোর্ড','Dashboard'),T('আজকের ও এই মাসের বিক্রয়, স্টকের মূল্য, বকেয়া, কম স্টক, চলমান মেরামত। সব সংখ্যা SQL-এর COUNT / SUM থেকে আসে।','Today\'s and this month\'s sales, stock value, dues, low stock, open repairs. Every number comes from SQL COUNT / SUM.'),[T('নিচে ১৪ দিনের চার্ট আর সেরা ৫ ঘড়ি','Below: 14-day chart and top 5 watches'),T('ডানে নিচে <b>SQL</b> বাটনে query দেখুন','See the queries with the <b>SQL</b> button, bottom right')]],
+ ['03_watches',T('ঘড়ি (ইনভেন্টরি)','Watches (inventory)'),T('ঘড়ি যোগ, এডিট, ডিলিট। প্রতিটা ঘড়ির ব্র্যান্ড, ক্যাটাগরি, কেনা ও বেচা দাম, স্টক, রিঅর্ডার লেভেল।','Add, edit, delete watches. Each has a brand, category, cost and sale price, stock and reorder level.'),[T('<code>watch</code> টেবিলে INSERT / UPDATE / DELETE','INSERT / UPDATE / DELETE on the <code>watch</code> table'),T('বিক্রি হওয়া ঘড়ি ডিলিট করলে FOREIGN KEY আটকায়','Deleting a watch that was sold is blocked by a FOREIGN KEY')]],
+ ['04_purchases',T('ক্রয় অর্ডার (স্টক আনা)','Purchase orders (bring in stock)'),T('সাপ্লায়ার বেছে ঘড়ি আর পরিমাণ দিয়ে Create order। অর্ডার Pending থাকে। মাল এলে ✓ (Received) চাপুন।','Pick a supplier, add watches and quantities, Create order. It stays Pending. When the goods arrive, press ✓ (Received).'),[T('Received হলে ট্রিগার <code>trg_po_received</code> স্টক বাড়ায়','On Received, trigger <code>trg_po_received</code> adds the stock'),T('শুধু Admin','Admin only')]],
+ ['05_newsale',T('নতুন বিক্রয়: ডেটা এন্ট্রি','New sale: data entry'),T('কাস্টমার বাছুন (না থাকলে + দিয়ে নতুন), ঘড়ি বাছুন। সিরিয়াল আর দাম নিজে বসে। ডিসকাউন্ট আর এখন কত দিল লিখে <b>বিক্রয় সেভ</b>।','Choose the customer (+ for a new one) and the watch. Serial and price fill in by themselves. Enter discount and amount paid, then <b>Save sale</b>.'),[T('একাধিক ঘড়ি: “আরেকটি ঘড়ি যোগ”','Several watches: “Add another watch”'),T('ডানে মোট আর বাকি সাথে সাথে হিসাব হয়','Total and due update on the right as you type')]],
+ ['06_invoice',T('ইনভয়েস','Invoice'),T('সেভ হলে ইনভয়েস খোলে: ঘড়ি, সিরিয়াল, ওয়ারেন্টি, মোট, পরিশোধ, বাকি। প্রিন্ট করা যায়, পরে বাকি টাকা নেওয়া যায়, ঘড়ি ফেরত নেওয়া যায়।','After saving, the invoice opens: watch, serial, warranty, total, paid, due. Print it, take the rest of the money later, or take a watch back.'),[T('বাকি থাকলে অবস্থা Partial, পুরো দিলে Paid','Partly paid shows Partial, fully paid shows Paid'),T('Return করলে স্টক ফেরত, ওয়ারেন্টি Void','A return puts stock back and voids the warranty')]],
+ ['07_sqlpanel',T('SQL প্যানেল: পেছনে কী চলল','SQL panel: what ran behind'),T('বিক্রয় সেভের পর SQL বাটন চাপলে দেখা যায়: START TRANSACTION → sale-এ INSERT → sale_item-এ INSERT → payment-এ INSERT → COMMIT। কোন ট্রিগার চলল সেটাও লেখা।','Press SQL after saving a sale: START TRANSACTION → INSERT into sale → INSERT into sale_item → INSERT into payment → COMMIT, with the triggers that fired.'),[T('ভুল হলে ROLLBACK, কিছুই সেভ হয় না','On any error it rolls back and nothing is saved'),T('ইনস্ট্রাক্টরকে এটাই দেখাবেন','This is the screen to show the instructor')]],
+ ['08_warranty',T('ওয়ারেন্টি ও মেরামত','Warranty & repair'),T('সিরিয়াল, কাস্টমার বা ফোন দিয়ে ওয়ারেন্টি খুঁজুন। মেরামত লগ করুন; ওয়ারেন্টিতে থাকলে খরচ ০। অবস্থা বদলান: Received → In Repair → Ready → Delivered।','Find a warranty by serial, customer or phone. Log a repair; it is free under warranty. Move it Received → In Repair → Ready → Delivered.'),[T('ওয়ারেন্টি বিক্রয়ের সময় ট্রিগার নিজেই বানায়','The warranty is created by a trigger at sale time')]],
+ ['09_reports',T('রিপোর্ট','Reports'),T('সর্বোচ্চ বিক্রয়ের দিন, সেরা ৫ ঘড়ি ও কাস্টমার, লাভ, রিফান্ড, ব্র্যান্ড / মাস / পেমেন্ট মাধ্যম অনুযায়ী বিক্রয়, বকেয়া, ধীর স্টক।','Best sales day, top 5 watches and customers, profit, refunds, sales by brand / month / payment method, dues, slow stock.'),[T('কিছু লেখা হয় না, সব JOIN + GROUP BY + SUM','Nothing is written; all JOIN + GROUP BY + SUM'),T('তারিখ বদলে ফিল্টার করা যায়','Filter by date range')]],
+ ['10_database',T('Database & SQL পেজ','Database & SQL page'),T('১৪টা টেবিল, কলাম, ফরেন কি, ট্রিগার আর ভিউ এক জায়গায়। read-only কনসোলে নিজে SELECT চালিয়ে দেখানো যায়।','All 14 tables, columns, foreign keys, triggers and views in one place. Run your own SELECT in the read-only console.'),[T('একই ডেটা phpMyAdmin-এ <code>watch_business_db</code>','Same data in phpMyAdmin under <code>watch_business_db</code>')]]
+];
+document.getElementById('walk').innerHTML=walk.map((w,i)=>`<div class="shot"><a class="pic bn" href="guide_img/${w[0]}_bn.jpg"><img src="guide_img/${w[0]}_bn.jpg" alt="" loading="lazy"></a><a class="pic en" href="guide_img/${w[0]}_en.jpg"><img src="guide_img/${w[0]}_en.jpg" alt="" loading="lazy"></a><div class="cap"><span class="n">${T('ধাপ','Step')} ${i+1}</span><h3>${w[1]}</h3><p>${w[2]}</p><ul>${w[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 const feat=[
  [T('ড্যাশবোর্ড','Dashboard'),T('আজ ও মাসের বিক্রয়, স্টক মূল্য, বকেয়া, কম স্টক, ১৪ দিনের চার্ট, সেরা ৫ ঘড়ি','Today/month sales, stock value, dues, low stock, 14-day chart, top 5 watches')],
  [T('ইনভেন্টরি','Inventory'),T('ঘড়ি, ব্র্যান্ড, ক্যাটাগরি যোগ / এডিট / ডিলিট, ছবি','Add / edit / delete watches, brands, categories, photos')],

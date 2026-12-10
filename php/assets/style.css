@@ -478,7 +478,7 @@ pre.sql i{font-style:normal} pre.sql .k{color:#e8b85c;font-weight:700} pre.sql .
 }
 @media print{.sqlfab,.sqlpanel,#toasts,.topsearch{display:none!important}}
 .lt{display:flex;gap:2px}
-@media (min-width:901px){.sale-grid .grid3{grid-template-columns:1.7fr 1fr 1fr}}
+@media (min-width:901px){.sale-grid .grid3{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)}}
 table.items .price{min-width:110px}
 [hidden]{display:none!important}
 .person{display:flex;align-items:center;gap:0;min-width:170px} .person>div{display:flex;flex-direction:column;line-height:1.3} .person small{color:var(--muted);font-size:11.5px}
@@ -486,3 +486,11 @@ table.items .price{min-width:110px}
 form.mini{flex-wrap:nowrap}
 td.actions{white-space:nowrap;width:1%}
 .loader{width:34px;height:34px;margin:18px auto 6px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+/* purchase orders: wider form, real table cell for row actions */
+@media (min-width:1700px){.grid2:has(> .po-form){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}@media (min-width:901px) and (max-width:1699px){.grid2:has(> .po-form){grid-template-columns:minmax(0,1fr)}.grid2>.po-form{max-width:760px}}
+td.actions{display:table-cell}td.actions>a,td.actions>form,td.actions>button{display:inline-flex;vertical-align:middle;gap:6px}td.actions>*+*{margin-left:6px}
+/* list beside a form: tighter cells so row actions stay in view */
+@media (min-width:901px){.grid2:has(> .form) td{padding:12px 9px}.grid2:has(> .form) th{padding:0 9px 12px}}
+td[data-v]{white-space:nowrap}
+@media (min-width:1500px){.grid2:has(> .form:not(.po-form)){grid-template-columns:330px minmax(0,1fr)}}@media (min-width:901px) and (max-width:1499px){.grid2:has(> .form){grid-template-columns:minmax(0,1fr)}.grid2>.form{position:static}}
+@media (min-width:901px) and (max-width:1499px){.grid2>.form:not([data-calc])>label{grid-column:auto}}
