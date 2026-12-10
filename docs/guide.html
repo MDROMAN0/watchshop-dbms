@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WatchShop Quick Guide</title>
-<meta name="claude:search" content="A bilingual Bangla and English quick guide for the WatchShop watch store database system, with screenshots of each screen. It shows how to start the app on XAMPP, the logins, and an eight-station route of how data enters MySQL tables with the trigger that fires at each step. Includes features, limits, a five-minute demo script and troubleshooting, with language and dark mode toggles.">
+<meta name="claude:search" content="A bilingual Bangla and English quick guide for the WatchShop watch store database system, with screenshots of each screen the ER diagram and schema, a live CRUD script for phpMyAdmin, and the main SQL queries (insert, update, delete, transactions, triggers, reports) explained line by line. It shows how to start the app on XAMPP, the logins, and an eight-station route of how data enters MySQL tables with the trigger that fires at each step. Includes features, limits, a five-minute demo script and troubleshooting, with language and dark mode toggles.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -81,6 +81,32 @@ footer{color:var(--mut);font-size:14px}
 .cap ul{margin:0;padding-left:20px}
 .cap li{margin:3px 0}
 @media(max-width:900px){.shot,.shot:nth-child(even){grid-template-columns:minmax(0,1fr)}.shot:nth-child(even) .pic{order:0}}
+.qnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.qnav a{font:600 14px "Inter","Hind Siliguri",sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--card)}
+.qnav a:hover{border-color:var(--brass)}
+.qgrp{margin:34px 0 0}
+.qgrp>h3{font:700 22px/1.2 "Inter Tight","Hind Siliguri",sans-serif;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--brass)}
+.q{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);padding:18px 0;border-bottom:1px solid var(--line)}
+.q h4{margin:0 0 4px;font:700 18px/1.3 "Inter Tight","Hind Siliguri",sans-serif}
+.q .when{font-size:14px;color:var(--mut);margin:0 0 10px}
+.cw{position:relative}.cp{position:absolute;top:8px;right:8px;font:600 12px Inter,sans-serif;color:#e8eef5;background:#ffffff1f;border:1px solid #ffffff40;border-radius:6px;padding:5px 9px;cursor:pointer}.cp:hover{background:#ffffff33}
+.q pre{margin:0;padding-right:70px!important;background:#101a24;color:#e8eef5;border-radius:10px;padding:14px 16px;font:13.5px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
+.q pre .k{color:#f2c46d;font-weight:700}.q pre .s{color:#9fe0a6}.q pre .n{color:#ff9e7a}.q pre .c{color:#8fa3b8;font-style:italic}
+.q ol,.q ul{margin:0;padding-left:20px}.q li{margin:4px 0}
+.q .db{margin-top:10px;font-size:15px;padding:9px 12px;border-radius:8px;background:color-mix(in srgb,var(--brass) 12%,transparent);border-left:3px solid var(--brass)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:10px}
+.qa div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qa b{display:block;margin-bottom:4px}
+@media(max-width:900px){.q,.qa{grid-template-columns:minmax(0,1fr)}}
+.erd{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:6px 0 10px}
+.erd img{display:block;width:100%;height:auto}
+.rel td:nth-child(3){white-space:nowrap;font-weight:700;color:var(--brass)}
+.res{margin-top:8px;font-size:14.5px;padding:8px 12px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.res.bad{border-color:color-mix(in srgb,var(--coral) 50%,transparent);color:var(--coral)}
+.crud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.crud div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.crud b{font:700 20px "Inter Tight",sans-serif;display:block}
+@media(max-width:900px){.crud{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.hero,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.route{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}table{font-size:14px}}
 </style>
@@ -95,6 +121,7 @@ footer{color:var(--mut);font-size:14px}
     <div>
       <h1><span class="bn">WatchShop কুইক গাইড: সিস্টেম কীভাবে চলে</span><span class="en">WatchShop quick guide: how the system works</span></h1>
       <p class="lead"><span class="bn">ঘড়ির দোকানের ম্যানেজমেন্ট সিস্টেম। PHP + MySQL (XAMPP), ডেটাবেস <code>watch_business_db</code>, phpMyAdmin-এ দেখা যায়। সব ডেটা SQL দিয়েই টেবিলে ঢোকে; প্রতিটা পেজের নিচে ডানে <b>SQL</b> বাটনে ওই পেজের আসল query দেখা যায়।</span><span class="en">A watch store management system. PHP + MySQL on XAMPP, database <code>watch_business_db</code>, visible in phpMyAdmin. All data goes into tables through SQL; the <b>SQL</b> button at the bottom right of every page shows that page's real queries.</span></p>
+      <p class="sub" style="margin-top:14px"><a href="#erd" style="color:#f2c46d;font-weight:700;text-decoration:none"><span class="bn">↓ ERD ও Schema</span><span class="en">↓ ERD &amp; schema</span></a> · <a href="#pma" style="color:#f2c46d;font-weight:700;text-decoration:none"><span class="bn">↓ phpMyAdmin-এ CRUD</span><span class="en">↓ CRUD in phpMyAdmin</span></a> · <a href="#queries" style="color:#f2c46d;font-weight:700;text-decoration:none"><span class="bn">↓ মূল Query গুলোর ব্যাখ্যা</span><span class="en">↓ The main queries explained</span></a></p>
       <p class="sub">Md Roman · Anika Nower Nihan · Farhan Shahriar · Ashiqur Rahman — NSU, Section 3</p>
     </div>
     <div class="run">
@@ -120,6 +147,41 @@ footer{color:var(--mut);font-size:14px}
   <h2><span class="bn">স্ক্রিনশটে ধাপে ধাপে</span><span class="en">Step by step, with screenshots</span></h2>
   <p class="note"><span class="bn">আসল অ্যাপের ছবি। ছবিতে ক্লিক করলে বড় দেখাবে।</span><span class="en">Screens from the real app. Click a picture to open it full size.</span></p>
   <div class="walk" id="walk"></div>
+</div></section>
+
+<section class="band alt" id="erd"><div class="in">
+  <h2><span class="bn">ERD ও Schema: ভাইয়াকে যেভাবে বলবেন</span><span class="en">ERD and schema: how to present it</span></h2>
+  <p class="note"><span class="bn">Chen notation: আয়তক্ষেত্র = Entity (টেবিল), ডায়মন্ড = Relationship, ডিম্বাকার = Attribute, আন্ডারলাইন = Primary Key, কমলা = Foreign Key, 1 / N = Cardinality। ছবিতে ক্লিক করলে বড় হবে।</span><span class="en">Chen notation: rectangle = entity (table), diamond = relationship, ellipse = attribute, underlined = primary key, orange = foreign key, 1 / N = cardinality. Click to enlarge.</span></p>
+  <a class="erd" href="guide_img/erd.png"><img src="guide_img/erd.png" alt="ER diagram of WatchShop" loading="lazy"></a>
+  <div class="two" style="margin-top:26px">
+    <div>
+      <h3 style="margin:0 0 8px;font:700 20px 'Inter Tight','Hind Siliguri',sans-serif"><span class="bn">এক নিঃশ্বাসে বলার মতো</span><span class="en">The 30-second version</span></h3>
+      <ol class="demo" id="erdtalk"></ol>
+    </div>
+    <div>
+      <h3 style="margin:0 0 8px;font:700 20px 'Inter Tight','Hind Siliguri',sans-serif"><span class="bn">১৪টা টেবিল</span><span class="en">The 14 tables</span></h3>
+      <div class="scroll"><table><thead><tr><th><span class="bn">টেবিল</span><span class="en">Table</span></th><th>PK</th><th>FK</th><th><span class="bn">কী রাখে</span><span class="en">Holds</span></th></tr></thead><tbody id="tbls"></tbody></table></div>
+    </div>
+  </div>
+  <h3 style="margin:28px 0 8px;font:700 20px 'Inter Tight','Hind Siliguri',sans-serif"><span class="bn">সম্পর্ক ও Cardinality</span><span class="en">Relationships and cardinality</span></h3>
+  <div class="scroll"><table class="rel"><thead><tr><th>Entity A</th><th>Relationship</th><th>Card.</th><th>Entity B</th><th><span class="bn">মানে</span><span class="en">Meaning</span></th></tr></thead><tbody id="rels"></tbody></table></div>
+  <h3 style="margin:28px 0 8px;font:700 20px 'Inter Tight','Hind Siliguri',sans-serif"><span class="bn">Constraint আর Normalization</span><span class="en">Constraints and normalization</span></h3>
+  <ul class="x" id="cons"></ul>
+</div></section>
+
+<section class="band" id="pma"><div class="in">
+  <h2><span class="bn">XAMPP-এ phpMyAdmin দিয়ে CRUD লাইভ দেখানো</span><span class="en">Live CRUD in phpMyAdmin (XAMPP)</span></h2>
+  <p class="note"><span class="bn"><code>localhost/phpmyadmin</code> → বাঁয়ে <code>watch_business_db</code> → উপরে <b>SQL</b> ট্যাব → নিচের একটা ধাপ পেস্ট → <b>Go</b>। প্রতিবার একটা ধাপ। পুরো স্ক্রিপ্ট আছে <code>database/demo_phpmyadmin.sql</code>-এ। শেষে <code>RESET_Demo_Data.bat</code> চালালে আগের ডেটা ফিরে আসে। সবগুলো আমাদের ডেটাবেসে চালিয়ে ফল মিলিয়ে দেখা।</span><span class="en"><code>localhost/phpmyadmin</code> → <code>watch_business_db</code> on the left → <b>SQL</b> tab → paste one step → <b>Go</b>. One step at a time. The full script is <code>database/demo_phpmyadmin.sql</code>. Run <code>RESET_Demo_Data.bat</code> afterwards to restore the sample data. Every step was run against our database and the results checked.</span></p>
+  <div class="crud"><div><b>C</b>Create: <code>INSERT</code><br><span class="bn">ধাপ ২, ৪, ৫, ৭</span><span class="en">steps 2, 4, 5, 7</span></div><div><b>R</b>Read: <code>SELECT</code><br><span class="bn">ধাপ ১, ৯</span><span class="en">steps 1, 9</span></div><div><b>U</b>Update: <code>UPDATE</code><br><span class="bn">ধাপ ৩</span><span class="en">step 3</span></div><div><b>D</b>Delete: <code>DELETE</code><br><span class="bn">ধাপ ৮ (আর ৬c-তে FK আটকায়)</span><span class="en">step 8 (and 6c, blocked by FK)</span></div></div>
+  <div id="pmalist"></div>
+</div></section>
+
+<section class="band" id="queries"><div class="in">
+  <h2><span class="bn">মূল Query গুলো: ভাইয়াকে বোঝানোর জন্য</span><span class="en">The main queries, explained</span></h2>
+  <p class="note"><span class="bn">অ্যাপে যে বাটন চাপলে যে SQL চলে, হুবহু সেটাই। অ্যাপে <code>?</code> থাকে (prepared statement, যাতে SQL injection না হয়); এখানে উদাহরণের মান বসানো। phpMyAdmin → SQL ট্যাবে পেস্ট করে চালানো যায়।</span><span class="en">Exactly the SQL that runs when you press each button. The app uses <code>?</code> placeholders (prepared statements, so no SQL injection); example values are filled in here. Paste any of them into phpMyAdmin → SQL.</span></p>
+  <nav class="qnav" id="qnav"></nav>
+  <div id="qlist"></div>
+  <div class="qgrp" id="q-viva"><h3><span class="bn">ভাইয়া যা জিজ্ঞেস করতে পারেন</span><span class="en">Questions the instructor may ask</span></h3><div class="qa" id="qa"></div></div>
 </div></section>
 
 <section class="band alt"><div class="in two">
@@ -186,6 +248,196 @@ const walk=[
  ['10_database',T('Database & SQL পেজ','Database & SQL page'),T('১৪টা টেবিল, কলাম, ফরেন কি, ট্রিগার আর ভিউ এক জায়গায়। read-only কনসোলে নিজে SELECT চালিয়ে দেখানো যায়।','All 14 tables, columns, foreign keys, triggers and views in one place. Run your own SELECT in the read-only console.'),[T('একই ডেটা phpMyAdmin-এ <code>watch_business_db</code>','Same data in phpMyAdmin under <code>watch_business_db</code>')]]
 ];
 document.getElementById('walk').innerHTML=walk.map((w,i)=>`<div class="shot"><a class="pic bn" href="guide_img/${w[0]}_bn.jpg"><img src="guide_img/${w[0]}_bn.jpg" alt="" loading="lazy"></a><a class="pic en" href="guide_img/${w[0]}_en.jpg"><img src="guide_img/${w[0]}_en.jpg" alt="" loading="lazy"></a><div class="cap"><span class="n">${T('ধাপ','Step')} ${i+1}</span><h3>${w[1]}</h3><p>${w[2]}</p><ul>${w[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const KW='SELECT|FROM|WHERE|JOIN|LEFT|ON|AND|OR|NOT|EXISTS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|START|TRANSACTION|COMMIT|ROLLBACK|GROUP|BY|ORDER|DESC|LIMIT|AS|SUM|COUNT|COALESCE|LIKE|CREATE|TRIGGER|VIEW|BEFORE|AFTER|FOR|EACH|ROW|BEGIN|END|IF|THEN|SIGNAL|SQLSTATE|MESSAGE_TEXT|NEW|OLD|DATE_ADD|INTERVAL|MONTH|DATE|NOW|CURDATE|BETWEEN|LAST_INSERT_ID|CONCAT|IN|DECLARE';
+const hl=t=>esc(t).replace(/(--[^\n]*)|('[^']*')|\b(\d+(?:\.\d+)?)\b|\b(KW)\b/g.source?new RegExp("(--[^\\n]*)|('[^']*')|\\b(\\d+(?:\\.\\d+)?)\\b|\\b("+KW+")\\b","g"):null,(m,c,st,n,k)=>c?`<span class="c">${c}</span>`:st?`<span class="s">${st}</span>`:n?`<span class="n">${n}</span>`:`<span class="k">${k}</span>`);
+const Q=[
+ {id:'q-product',g:T('১. পণ্য (ঘড়ি): Add / Show / Update / Delete','1. Products (watches): add / show / update / delete'),items:[
+  [T('পণ্য যোগ (Add product)','Add a product'),T('ঘড়ি পেজ → ফর্ম পূরণ → Save','Watches page → fill the form → Save'),
+`INSERT INTO watch (model_name, brand_id, category_id,
+                   purchase_price, sale_price, stock_qty,
+                   reorder_level, warranty_months)
+VALUES ('Duro MDV-106', 1, 5, 4500, 6200, 5, 2, 12);`,
+   [T('<code>INSERT INTO watch</code>: watch টেবিলে নতুন একটা সারি','<code>INSERT INTO watch</code>: a new row in the watch table'),T('ব্র্যাকেটে কলামের নাম, <code>VALUES</code>-এ একই ক্রমে মান','Column names in brackets, values in the same order after <code>VALUES</code>'),T('<code>brand_id</code>, <code>category_id</code> হলো FOREIGN KEY, তাই এমন আইডি দিতে হবে যেটা brand / category টেবিলে আছে','<code>brand_id</code> and <code>category_id</code> are FOREIGN KEYs, so they must exist in brand / category'),T('<code>watch_id</code> দিতে হয় না, AUTO_INCREMENT নিজে বসায়','<code>watch_id</code> is not given; AUTO_INCREMENT sets it')],
+   T('দাম বা স্টক নেগেটিভ দিলে CHECK constraint আটকায়।','A negative price or stock is blocked by a CHECK constraint.')],
+  [T('পণ্যের লিস্ট দেখা (Show)','List the products'),T('ঘড়ি পেজ খুললেই','Opening the Watches page'),
+`SELECT w.watch_id, w.model_name, b.brand_name, c.category_name,
+       w.sale_price, w.stock_qty
+FROM watch w
+JOIN brand b    ON b.brand_id = w.brand_id
+JOIN category c ON c.category_id = w.category_id
+ORDER BY b.brand_name, w.model_name;`,
+   [T('watch টেবিলে শুধু <code>brand_id</code> (একটা সংখ্যা) থাকে, নাম থাকে brand টেবিলে','watch only stores <code>brand_id</code> (a number); the name lives in brand'),T('<code>JOIN ... ON</code> দুই টেবিলের মিল থাকা আইডি জুড়ে দিয়ে নাম নিয়ে আসে','<code>JOIN ... ON</code> matches the ids and brings the names in'),T('<code>w</code>, <code>b</code>, <code>c</code> হলো টেবিলের ছোট নাম (alias)','<code>w</code>, <code>b</code>, <code>c</code> are short table names (aliases)'),T('<code>ORDER BY</code>: ব্র্যান্ড, তারপর মডেল অনুযায়ী সাজানো','<code>ORDER BY</code>: sorted by brand, then model')],
+   T('এটাই normalization-এর সুবিধা: ব্র্যান্ডের নাম একবারই লেখা, সব ঘড়িতে আইডি দিয়ে যুক্ত।','This is why we normalize: each brand name is written once and linked by id.')],
+  [T('পণ্য আপডেট (Update product)','Update a product'),T('ঘড়ির পাশে ✎ → বদলান → Save','✎ next to a watch → change → Save'),
+`UPDATE watch
+SET sale_price = 6500, stock_qty = 8
+WHERE watch_id = 13;`,
+   [T('<code>UPDATE watch</code>: আগের সারি বদলাবে, নতুন সারি না','<code>UPDATE watch</code>: changes an existing row, adds none'),T('<code>SET</code>: কোন কলামে কী নতুন মান','<code>SET</code>: which columns get which new values'),T('<code>WHERE watch_id = 13</code>: শুধু এই একটা ঘড়ি। WHERE না দিলে সব ঘড়ি বদলে যেত!','<code>WHERE watch_id = 13</code>: only this one watch. Without WHERE every watch would change!')],
+   T('watch_id হলো PRIMARY KEY, তাই WHERE-এ এটা দিলে ঠিক একটা সারিই মেলে।','watch_id is the PRIMARY KEY, so it matches exactly one row.')],
+  [T('পণ্য ডিলিট (Delete product)','Delete a product'),T('ঘড়ির পাশে 🗑 → নিশ্চিত','🗑 next to a watch → confirm'),
+`DELETE FROM watch WHERE watch_id = 13;
+
+-- যে ঘড়ি আগে বিক্রি হয়েছে তা ডিলিট করলে:
+-- ERROR 1451: Cannot delete or update a parent row:
+--             a foreign key constraint fails`,
+   [T('<code>DELETE FROM</code>: সারি মুছে ফেলে, আবার <code>WHERE</code> দিয়ে একটাই','<code>DELETE FROM</code>: removes the row; again <code>WHERE</code> picks just one'),T('sale_item টেবিল এই ঘড়ির আইডি ব্যবহার করলে FOREIGN KEY মুছতে দেয় না','If sale_item still uses this watch id, the FOREIGN KEY refuses')],
+   T('পুরোনো ইনভয়েস যাতে ভুল না হয়ে যায়, সেজন্য ডেটাবেস নিজেই আটকায়। অ্যাপ লাল মেসেজে কারণ দেখায়।','The database protects old invoices by itself; the app shows the reason in a red message.')]
+ ]},
+ {id:'q-customer',g:T('২. কাস্টমার ও লগইন','2. Customers and login'),items:[
+  [T('নতুন কাস্টমার','Add a customer'),T('কাস্টমার পেজ, অথবা বিক্রয় ফর্মে +','Customers page, or + in the sale form'),
+`INSERT INTO customer (customer_name, phone, email, address)
+VALUES ('Rafi Ahmed', '01911000009', 'rafi@gmail.com', 'Mirpur, Dhaka');`,
+   [T('পণ্যের মতোই INSERT','A plain INSERT, like products'),T('<code>phone</code> UNIQUE: একই নম্বরে দুজন কাস্টমার হয় না','<code>phone</code> is UNIQUE: no two customers with one number')],
+   T('একই ফোন আবার দিলে ERROR 1062 Duplicate entry।','The same phone again gives ERROR 1062 Duplicate entry.')],
+  [T('লগইন','Login'),T('লগইন পেজে Sign in','Sign in on the login page'),
+`SELECT * FROM \`user\` WHERE email = 'admin@watchshop.com';`,
+   [T('ইমেইল দিয়ে ইউজার খোঁজে','Finds the user by email'),T('পাসওয়ার্ড SQL-এ মেলানো হয় না; PHP <code>password_verify()</code> দিয়ে hash-এর সাথে মেলায়','The password is not compared in SQL; PHP checks it against the hash with <code>password_verify()</code>'),T('<code>role</code> কলাম (Admin / Salesperson) ঠিক করে কে কী করতে পারবে','The <code>role</code> column (Admin / Salesperson) decides what each user may do')],
+   T('ডেটাবেসে আসল পাসওয়ার্ড কখনো রাখা হয় না, শুধু bcrypt hash।','Real passwords are never stored, only a bcrypt hash.')]
+ ]},
+ {id:'q-sale',g:T('৩. বিক্রয়: TRANSACTION আর ট্রিগার (সবচেয়ে গুরুত্বপূর্ণ)','3. Sales: TRANSACTION and triggers (the key part)'),items:[
+  [T('বিক্রয় সেভ','Save a sale'),T('নতুন বিক্রয় → বিক্রয় সেভ','New sale → Save sale'),
+`START TRANSACTION;
+  -- 1. ইনভয়েস
+  INSERT INTO sale (customer_id, salesperson_id, sale_date, discount, total_amount)
+  VALUES (5, 1, NOW(), 500, 12400);
+  -- 2. প্রতিটা ঘড়ি (নতুন sale_id = LAST_INSERT_ID())
+  INSERT INTO sale_item (sale_id, watch_id, serial_no, quantity, unit_price)
+  VALUES (13, 1, 'CAS-GA21-0004', 1, 12900);
+  -- 3. এখন যত টাকা দিল
+  INSERT INTO payment (sale_id, amount, method)
+  VALUES (13, 5000, 'Cash');
+COMMIT;`,
+   [T('তিনটা টেবিলে লেখা হয়: sale (ইনভয়েস), sale_item (কোন ঘড়ি), payment (টাকা)','Three tables get rows: sale (invoice), sale_item (which watch), payment (money)'),T('<code>START TRANSACTION ... COMMIT</code>: হয় সব সেভ, নয় কিছুই না','<code>START TRANSACTION ... COMMIT</code>: all of it is saved, or none'),T('মাঝে কোনো ভুল (স্টক নেই, একই সিরিয়াল) হলে PHP <code>ROLLBACK</code> করে; অর্ধেক ইনভয়েস থাকে না','Any error midway (no stock, repeated serial) makes PHP <code>ROLLBACK</code>; no half invoice is left'),T('<code>serial_no</code> UNIQUE: একই ঘড়ি দুবার বিক্রি হয় না','<code>serial_no</code> is UNIQUE: one watch can\'t be sold twice')],
+   T('এটাই ACID-এর Atomicity। স্টক কমানো আর ওয়ারেন্টি বানানো অ্যাপ করে না, নিচের ট্রিগার করে।','This is the Atomicity in ACID. Cutting stock and creating the warranty are done by the triggers below, not the app.')],
+  [T('ট্রিগার: স্টক যাচাই, স্টক কমানো, ওয়ারেন্টি','Triggers: check stock, cut stock, warranty'),T('sale_item-এ সারি ঢোকার সময় নিজে থেকে','By itself whenever a sale_item row is inserted'),
+`CREATE TRIGGER trg_sale_item_check BEFORE INSERT ON sale_item
+FOR EACH ROW
+BEGIN
+  IF (SELECT stock_qty FROM watch WHERE watch_id = NEW.watch_id) < NEW.quantity THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Not enough stock for this watch';
+  END IF;
+END;
+
+CREATE TRIGGER trg_sale_item_after AFTER INSERT ON sale_item
+FOR EACH ROW
+BEGIN
+  UPDATE watch SET stock_qty = stock_qty - NEW.quantity WHERE watch_id = NEW.watch_id;
+  INSERT INTO warranty (sale_item_id, start_date, end_date, status)
+  SELECT NEW.sale_item_id, DATE(s.sale_date),
+         DATE_ADD(DATE(s.sale_date), INTERVAL w.warranty_months MONTH), 'Active'
+  FROM sale s JOIN watch w ON w.watch_id = NEW.watch_id
+  WHERE s.sale_id = NEW.sale_id;
+END;`,
+   [T('<code>BEFORE INSERT</code>: সারি ঢোকার আগে স্টক দেখে; কম হলে <code>SIGNAL</code> দিয়ে error, বিক্রি আটকায়','<code>BEFORE INSERT</code>: checks stock first; if short, <code>SIGNAL</code> raises an error and the sale stops'),T('<code>AFTER INSERT</code>: সারি ঢোকার পর স্টক কমায় আর ওয়ারেন্টি বানায়','<code>AFTER INSERT</code>: after the row is in, cuts stock and creates the warranty'),T('<code>NEW</code> মানে এইমাত্র যে সারি ঢুকছে','<code>NEW</code> is the row being inserted'),T('<code>DATE_ADD(... INTERVAL warranty_months MONTH)</code>: ওয়ারেন্টি শেষের তারিখ','<code>DATE_ADD(... INTERVAL warranty_months MONTH)</code>: the warranty end date')],
+   T('অ্যাপ থেকে না, phpMyAdmin থেকে সরাসরি INSERT করলেও একই নিয়ম চলবে। নিয়ম ডেটাবেসের ভেতরে।','The same rules apply even for a direct INSERT in phpMyAdmin, because they live inside the database.')],
+  [T('বাকি টাকা নেওয়া','Take a payment'),T('ইনভয়েস → পেমেন্ট নিন','Invoice → Receive payment'),
+`INSERT INTO payment (sale_id, amount, method) VALUES (11, 3000, 'bKash');
+
+-- trigger trg_payment_after নিজে চলে:
+UPDATE sale
+SET payment_status = IF(paid >= total, 'Paid', IF(paid > 0, 'Partial', 'Due'))
+WHERE sale_id = NEW.sale_id;`,
+   [T('অ্যাপ শুধু payment-এ একটা সারি দেয়','The app only adds one payment row'),T('ট্রিগার ওই সেলের সব পেমেন্ট SUM করে total-এর সাথে মিলিয়ে Paid / Partial / Due বসায়','The trigger SUMs all payments of that sale, compares with the total, and sets Paid / Partial / Due')],
+   T('<code>method</code> একটা ENUM: শুধু Cash, bKash, Nagad, Card নেয়।','<code>method</code> is an ENUM: only Cash, bKash, Nagad or Card.')],
+  [T('ফেরত (Return)','Return a watch'),T('ইনভয়েস → Return → নিশ্চিত','Invoice → Return → confirm'),
+`INSERT INTO sale_return (sale_item_id, return_date, reason, refund_amount)
+VALUES (5, CURDATE(), 'Strap problem', 11800);
+
+-- trigger trg_return_after:
+UPDATE watch w JOIN sale_item si ON si.watch_id = w.watch_id
+SET w.stock_qty = w.stock_qty + si.quantity
+WHERE si.sale_item_id = NEW.sale_item_id;
+UPDATE warranty SET status = 'Void' WHERE sale_item_id = NEW.sale_item_id;`,
+   [T('রিটার্নের একটা সারি; বাকিটা ট্রিগার করে','One return row; the trigger does the rest'),T('ঘড়ি আবার স্টকে যোগ হয়, ওয়ারেন্টি Void','The watch goes back into stock, the warranty becomes Void'),T('<code>sale_item_id</code> UNIQUE, তাই একই আইটেম দুবার ফেরত হয় না','<code>sale_item_id</code> is UNIQUE, so an item can\'t be returned twice')],null]
+ ]},
+ {id:'q-stock',g:T('৪. ক্রয় অর্ডার ও মেরামত','4. Purchase orders and repairs'),items:[
+  [T('মাল এলে Received','Mark an order Received'),T('ক্রয় অর্ডার → ✓','Purchase orders → ✓'),
+`UPDATE purchase_order SET status = 'Received'
+WHERE po_id = 4 AND status = 'Pending';
+
+-- trigger trg_po_received:
+IF NEW.status = 'Received' AND OLD.status <> 'Received' THEN
+  UPDATE watch w JOIN purchase_item pi ON pi.watch_id = w.watch_id
+  SET w.stock_qty = w.stock_qty + pi.quantity
+  WHERE pi.po_id = NEW.po_id;
+END IF;`,
+   [T('অ্যাপ শুধু status বদলায়','The app only changes the status'),T('<code>OLD</code> = আগের মান, <code>NEW</code> = নতুন মান; Pending থেকে Received হলেই স্টক বাড়ে','<code>OLD</code> = before, <code>NEW</code> = after; stock rises only on Pending → Received'),T('<code>UPDATE ... JOIN</code>: অর্ডারের প্রতিটা ঘড়ির স্টক একসাথে বাড়ে','<code>UPDATE ... JOIN</code>: every watch in the order gets its stock in one go')],
+   T('<code>AND status = \'Pending\'</code> থাকায় একই অর্ডার দুবার Received করে স্টক দ্বিগুণ করা যায় না।','<code>AND status = \'Pending\'</code> stops the same order being received twice.')],
+  [T('মেরামত লগ ও আপডেট','Log and update a repair'),T('ওয়ারেন্টি পেজ → Repair / অবস্থা বদল','Warranty page → Repair / change status'),
+`INSERT INTO repair (warranty_id, received_date, issue, repair_cost, status)
+VALUES (2, CURDATE(), 'Glass cracked', 0, 'Received');
+
+UPDATE repair SET status = 'Delivered', delivered_date = CURDATE()
+WHERE repair_id = 2;`,
+   [T('ওয়ারেন্টি থাকলে <code>repair_cost</code> ০','Under warranty, <code>repair_cost</code> is 0'),T('<code>status</code> ENUM: Received → In Repair → Ready → Delivered','<code>status</code> ENUM: Received → In Repair → Ready → Delivered')],null]
+ ]},
+ {id:'q-report',g:T('৫. খোঁজা, ভিউ ও রিপোর্ট','5. Search, views and reports'),items:[
+  [T('বকেয়া হিসাব: ভিউ v_sale_summary','Dues: view v_sale_summary'),T('বিক্রয় লিস্ট, ইনভয়েস, ড্যাশবোর্ড','Sales list, invoice, dashboard'),
+`CREATE VIEW v_sale_summary AS
+SELECT s.sale_id, s.sale_date, c.customer_name, s.total_amount,
+       COALESCE((SELECT SUM(p.amount) FROM payment p
+                 WHERE p.sale_id = s.sale_id), 0) AS paid,
+       s.total_amount - COALESCE((SELECT SUM(p.amount) FROM payment p
+                 WHERE p.sale_id = s.sale_id), 0) AS due
+FROM sale s JOIN customer c ON c.customer_id = s.customer_id;
+
+SELECT * FROM v_sale_summary WHERE due > 0;`,
+   [T('ভিউ = সেভ করা SELECT; টেবিলের মতো ব্যবহার হয় কিন্তু ডেটা আলাদা রাখে না','A view is a saved SELECT; used like a table but stores no data of its own'),T('ভেতরের <code>SELECT SUM(...)</code> প্রতিটা সেলের পরিশোধ বের করে (sub-query)','The inner <code>SELECT SUM(...)</code> works out what each sale has paid (sub-query)'),T('<code>COALESCE(x, 0)</code>: কোনো পেমেন্ট না থাকলে NULL না দেখিয়ে ০','<code>COALESCE(x, 0)</code>: shows 0 instead of NULL when there are no payments')],
+   T('বকেয়া কোথাও আলাদা করে লেখা থাকে না, তাই কখনো ভুল হিসাব জমে না।','Dues are never stored separately, so they can never drift out of sync.')],
+  [T('সেরা ৫ ঘড়ি (রিপোর্ট)','Top 5 watches (report)'),T('রিপোর্ট পেজ','Reports page'),
+`SELECT CONCAT(b.brand_name, ' ', w.model_name) AS watch,
+       SUM(si.quantity) AS qty,
+       SUM(si.unit_price * si.quantity) AS revenue
+FROM sale s
+JOIN sale_item si ON si.sale_id = s.sale_id
+JOIN watch w      ON w.watch_id = si.watch_id
+JOIN brand b      ON b.brand_id = w.brand_id
+WHERE DATE(s.sale_date) BETWEEN '2026-09-01' AND '2026-12-10'
+GROUP BY w.watch_id
+ORDER BY qty DESC
+LIMIT 5;`,
+   [T('চারটা টেবিল JOIN করে বিক্রি হওয়া প্রতিটা ঘড়ির নাম আনে','JOINs four tables to name every watch sold'),T('<code>GROUP BY w.watch_id</code>: একই ঘড়ির সব বিক্রি একসাথে','<code>GROUP BY w.watch_id</code>: all sales of the same watch together'),T('<code>SUM</code>: মোট পরিমাণ ও আয়; <code>ORDER BY ... DESC LIMIT 5</code>: সবচেয়ে বেশি ৫টা','<code>SUM</code>: total units and revenue; <code>ORDER BY ... DESC LIMIT 5</code>: the top five'),T('<code>BETWEEN</code>: রিপোর্টের তারিখের সীমা','<code>BETWEEN</code>: the report\'s date range')],
+   T('সব রিপোর্ট একই ধাঁচের: JOIN → WHERE → GROUP BY → SUM / COUNT → ORDER BY।','Every report follows the same shape: JOIN → WHERE → GROUP BY → SUM / COUNT → ORDER BY.')],
+  [T('সিরিয়াল / ফোন দিয়ে খোঁজা','Search by serial / phone'),T('ওয়ারেন্টি পেজের সার্চ','Search box on the Warranty page'),
+`SELECT si.serial_no, c.customer_name, c.phone, wa.end_date
+FROM warranty wa
+JOIN sale_item si ON si.sale_item_id = wa.sale_item_id
+JOIN sale s       ON s.sale_id = si.sale_id
+JOIN customer c   ON c.customer_id = s.customer_id
+WHERE si.serial_no LIKE '%GA21%'
+   OR c.phone LIKE '%GA21%';`,
+   [T('<code>LIKE \'%GA21%\'</code>: লেখার যেকোনো জায়গায় GA21 থাকলেই মেলে','<code>LIKE \'%GA21%\'</code>: matches GA21 anywhere in the text'),T('<code>OR</code>: সিরিয়াল বা ফোন, যেকোনো একটায় মিললেই','<code>OR</code>: a match on either serial or phone')],null]
+ ]}
+];
+document.getElementById('qnav').innerHTML=Q.map(g=>`<a href="#${g.id}">${g.g}</a>`).join('')+`<a href="#q-viva">${T('প্রশ্ন-উত্তর','Q &amp; A')}</a>`;
+document.getElementById('qlist').innerHTML=Q.map(g=>`<div class="qgrp" id="${g.id}"><h3>${g.g}</h3>${g.items.map(q=>`<div class="q"><div><h4>${q[0]}</h4><p class="when">${T('কখন চলে:','Runs when:')} ${q[1]}</p><pre>${hl(q[2])}</pre></div><div><ol>${q[3].map(x=>`<li>${x}</li>`).join('')}</ol>${q[4]?`<div class="db">${q[4]}</div>`:''}</div></div>`).join('')}</div>`).join('');
+const erdtalk=[T('দোকানের কাজ ৪ ভাগে: <b>স্টক আনা</b> (supplier → purchase_order → purchase_item), <b>পণ্য</b> (brand, category → watch), <b>বিক্রয়</b> (customer, user → sale → sale_item → payment), <b>বিক্রয়ের পরে</b> (sale_return, warranty → repair)।','The shop has 4 parts: <b>stock in</b> (supplier → purchase_order → purchase_item), <b>products</b> (brand, category → watch), <b>selling</b> (customer, user → sale → sale_item → payment), <b>after sale</b> (sale_return, warranty → repair).'),
+T('কেন্দ্রে <b>sale_item</b>: একটা ইনভয়েসের প্রতিটা ঘড়ি, নিজের সিরিয়াল নম্বরসহ। ওয়ারেন্টি আর রিটার্ন এর সাথেই 1:1।','At the centre is <b>sale_item</b>: each watch on an invoice, with its own serial number. Warranty and return hang off it 1:1.'),
+T('sale আর watch-এর সম্পর্ক M:N (এক ইনভয়েসে অনেক ঘড়ি, এক মডেল অনেক ইনভয়েসে), তাই মাঝে <b>sale_item</b> টেবিল। একইভাবে purchase_order আর watch-এর মাঝে <b>purchase_item</b>।','sale and watch are M:N (many watches per invoice, one model on many invoices), so <b>sale_item</b> sits between them. Likewise <b>purchase_item</b> between purchase_order and watch.'),
+T('একটা সেলে অনেক পেমেন্ট (1:N), তাই আংশিক টাকা দেওয়া যায়।','One sale has many payments (1:N), which is how part payment works.'),
+T('<b>user</b> টেবিল দুই কাজে: কে বিক্রি করল (salesperson_id) আর কে ক্রয় অর্ডার বানাল (created_by)।','<b>user</b> plays two roles: who made the sale (salesperson_id) and who created the purchase order (created_by).')];
+document.getElementById('erdtalk').innerHTML=erdtalk.map(x=>`<li>${x}</li>`).join('');
+const tbls=[['user','user_id','—',T('লগইন, রোল','logins, roles')],['brand','brand_id','—',T('ব্র্যান্ড','brands')],['category','category_id','—',T('ক্যাটাগরি','categories')],['watch','watch_id','brand_id, category_id',T('মডেল, দাম, স্টক','models, prices, stock')],['supplier','supplier_id','—',T('সাপ্লায়ার','suppliers')],['purchase_order','po_id','supplier_id, created_by',T('ক্রয় অর্ডার','purchase orders')],['purchase_item','po_item_id','po_id, watch_id',T('অর্ডারের লাইন','order lines')],['customer','customer_id','—',T('কাস্টমার','customers')],['sale','sale_id','customer_id, salesperson_id',T('ইনভয়েস','invoices')],['sale_item','sale_item_id','sale_id, watch_id',T('বিক্রি হওয়া ঘড়ি + সিরিয়াল','watches sold + serial')],['payment','payment_id','sale_id',T('পেমেন্ট','payments')],['sale_return','return_id','sale_item_id',T('রিটার্ন / রিফান্ড','returns / refunds')],['warranty','warranty_id','sale_item_id',T('ওয়ারেন্টি','warranties')],['repair','repair_id','warranty_id',T('মেরামত','repairs')]];
+document.getElementById('tbls').innerHTML=tbls.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td style="font-size:13.5px">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const rels=[['SUPPLIER','SUPPLIES','1 : N','PURCHASE_ORDER',T('এক সাপ্লায়ার অনেক অর্ডার','one supplier, many orders')],['USER','CREATES','1 : N','PURCHASE_ORDER',T('এক Admin অনেক অর্ডার বানায়','one admin creates many orders')],['PURCHASE_ORDER','INCLUDES','1 : N','PURCHASE_ITEM',T('এক অর্ডারে অনেক লাইন','one order, many lines')],['WATCH','ORDERED_IN','1 : N','PURCHASE_ITEM',T('এক মডেল অনেক অর্ডারে','one model in many order lines')],['BRAND','HAS','1 : N','WATCH',T('এক ব্র্যান্ডের অনেক মডেল','one brand, many models')],['CATEGORY','CLASSIFIES','1 : N','WATCH',T('এক ক্যাটাগরিতে অনেক ঘড়ি','one category, many watches')],['USER','HANDLES','1 : N','SALE',T('এক বিক্রেতা অনেক সেল','one salesperson, many sales')],['CUSTOMER','MAKES','1 : N','SALE',T('এক কাস্টমার অনেকবার কেনে','one customer, many sales')],['SALE','PAID_BY','1 : N','PAYMENT',T('এক সেলে অনেক (আংশিক) পেমেন্ট','one sale, many (part) payments')],['SALE','CONTAINS','1 : N','SALE_ITEM',T('এক ইনভয়েসে অনেক ঘড়ি','one invoice, many watches')],['WATCH','SOLD_AS','1 : N','SALE_ITEM',T('এক মডেল অনেকবার বিক্রি','one model sold many times')],['SALE_ITEM','RETURNED_IN','1 : 1','SALE_RETURN',T('একটা আইটেম একবারই ফেরত','an item is returned at most once')],['SALE_ITEM','COVERED_BY','1 : 1','WARRANTY',T('প্রতিটা বিক্রি হওয়া ঘড়ির একটা ওয়ারেন্টি','each watch sold has one warranty')],['WARRANTY','CLAIMS','1 : N','REPAIR',T('এক ওয়ারেন্টিতে অনেকবার মেরামত','one warranty, many repairs')]];
+document.getElementById('rels').innerHTML=rels.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+const cons=[T('<b>PRIMARY KEY</b>: প্রতিটা টেবিলে একটা <code>_id</code>, AUTO_INCREMENT।','<b>PRIMARY KEY</b>: one <code>_id</code> per table, AUTO_INCREMENT.'),T('<b>FOREIGN KEY</b>: ১৪টা; ভুল আইডি দেওয়া বা ব্যবহৃত সারি মোছা যায় না। ইনভয়েস মুছলে তার আইটেম/পেমেন্ট নিজে মুছে যায় (ON DELETE CASCADE)।','<b>FOREIGN KEY</b>: 14 of them; no wrong ids, no deleting rows in use. Deleting an invoice removes its items and payments (ON DELETE CASCADE).'),T('<b>UNIQUE</b>: সিরিয়াল নম্বর, কাস্টমারের ফোন, ইউজারের ইমেইল, ব্র্যান্ড ও ক্যাটাগরির নাম; warranty / sale_return-এ sale_item_id (এটাই 1:1 নিশ্চিত করে)।','<b>UNIQUE</b>: serial number, customer phone, user email, brand and category names; sale_item_id in warranty / sale_return (this is what makes them 1:1).'),T('<b>CHECK</b>: দাম, স্টক, পরিমাণ, টাকা নেগেটিভ হতে পারে না।','<b>CHECK</b>: prices, stock, quantities and amounts can\'t be negative.'),T('<b>ENUM</b>: রোল (Admin / Salesperson), পেমেন্ট মাধ্যম, অর্ডার / সেল / ওয়ারেন্টি / মেরামতের অবস্থা।','<b>ENUM</b>: role (Admin / Salesperson), payment method, order / sale / warranty / repair status.'),T('<b>3NF</b>: প্রতিটা তথ্য এক জায়গায়। ব্র্যান্ডের নাম watch-এ না, brand টেবিলে; কাস্টমারের ফোন sale-এ না, customer-এ। বকেয়া কোথাও জমা থাকে না, ভিউ হিসাব করে।','<b>3NF</b>: each fact lives in one place. Brand names are in brand, not watch; phone is in customer, not sale. Dues are never stored; a view calculates them.')];
+document.getElementById('cons').innerHTML=cons.map(x=>`<li>${x}</li>`).join('');
+const PMA=["SELECT w.watch_id, b.brand_name, c.category_name, w.model_name, w.sale_price, w.stock_qty\nFROM watch w\nJOIN brand b    ON b.brand_id = w.brand_id\nJOIN category c ON c.category_id = w.category_id\nORDER BY w.watch_id;", "INSERT INTO watch (model_name, brand_id, category_id, purchase_price, sale_price, stock_qty, reorder_level, warranty_months)\nVALUES ('Demo Watch X1', 1, 1, 3000, 4500, 5, 2, 12);\n\nSELECT * FROM watch WHERE model_name = 'Demo Watch X1';", "UPDATE watch SET sale_price = 4800, stock_qty = 6\nWHERE model_name = 'Demo Watch X1';\n\nSELECT model_name, sale_price, stock_qty FROM watch WHERE model_name = 'Demo Watch X1';", "SET @watch = (SELECT watch_id FROM watch WHERE model_name = 'Demo Watch X1');\nSTART TRANSACTION;\nINSERT INTO sale (customer_id, salesperson_id, sale_date, discount, total_amount)\nVALUES (1, 1, NOW(), 0, 4800);\nSET @sale = LAST_INSERT_ID();\nINSERT INTO sale_item (sale_id, watch_id, serial_no, quantity, unit_price)\nVALUES (@sale, @watch, 'DEMO-X1-0001', 1, 4800);\nCOMMIT;\n\n-- stock went 6 -> 5 and the warranty exists, although we never wrote to watch or warranty\nSELECT w.model_name, w.stock_qty AS stock_now, wa.start_date, wa.end_date, wa.status AS warranty\nFROM sale_item si\nJOIN watch w     ON w.watch_id = si.watch_id\nJOIN warranty wa ON wa.sale_item_id = si.sale_item_id\nWHERE si.serial_no = 'DEMO-X1-0001';", "INSERT INTO payment (sale_id, amount, method)\nSELECT sale_id, 2000, 'bKash' FROM sale_item WHERE serial_no = 'DEMO-X1-0001';\n\nSELECT sale_id, customer_name, total_amount, paid, due, payment_status\nFROM v_sale_summary\nWHERE sale_id = (SELECT sale_id FROM sale_item WHERE serial_no = 'DEMO-X1-0001');", "-- 6a  UNIQUE: the same serial number cannot be sold twice      -> #1062 Duplicate entry\nINSERT INTO sale_item (sale_id, watch_id, serial_no, quantity, unit_price)\nVALUES (1, 1, 'DEMO-X1-0001', 1, 4800);\n\n-- 6b  TRIGGER: cannot sell more than the stock                -> #1644 Not enough stock for this watch\nINSERT INTO sale_item (sale_id, watch_id, serial_no, quantity, unit_price)\nVALUES (1, 1, 'DEMO-X1-0099', 99, 12900);\n\n-- 6c  FOREIGN KEY: a watch that was sold cannot be deleted     -> #1451 a foreign key constraint fails\nDELETE FROM watch WHERE model_name = 'Demo Watch X1';\n\n-- 6d  CHECK: stock cannot be negative                          -> #4025 CONSTRAINT failed\nUPDATE watch SET stock_qty = -1 WHERE model_name = 'Demo Watch X1';\n\n-- 6e  UNIQUE: two customers cannot have the same phone         -> #1062 Duplicate entry\nINSERT INTO customer (customer_name, phone) VALUES ('Copy Customer', '01911000001');", "INSERT INTO sale_return (sale_item_id, return_date, reason, refund_amount)\nSELECT sale_item_id, CURDATE(), 'Demo return', 2000 FROM sale_item WHERE serial_no = 'DEMO-X1-0001';\n\nSELECT w.stock_qty AS stock_now, wa.status AS warranty, r.refund_amount\nFROM sale_item si\nJOIN watch w        ON w.watch_id = si.watch_id\nJOIN warranty wa    ON wa.sale_item_id = si.sale_item_id\nJOIN sale_return r  ON r.sale_item_id = si.sale_item_id\nWHERE si.serial_no = 'DEMO-X1-0001';", "INSERT INTO watch (model_name, brand_id, category_id, purchase_price, sale_price, stock_qty, reorder_level, warranty_months)\nVALUES ('Demo Watch Y2', 2, 2, 2000, 3000, 3, 1, 6);\nSELECT watch_id, model_name FROM watch WHERE model_name = 'Demo Watch Y2';\n\nDELETE FROM watch WHERE model_name = 'Demo Watch Y2';\nSELECT COUNT(*) AS rows_left FROM watch WHERE model_name = 'Demo Watch Y2';   -- 0", "SELECT CONCAT(b.brand_name, ' ', w.model_name) AS watch, SUM(si.quantity) AS qty,\n       SUM(si.unit_price * si.quantity) AS revenue\nFROM sale_item si\nJOIN watch w ON w.watch_id = si.watch_id\nJOIN brand b ON b.brand_id = w.brand_id\nWHERE NOT EXISTS (SELECT 1 FROM sale_return r WHERE r.sale_item_id = si.sale_item_id)\nGROUP BY w.watch_id\nORDER BY qty DESC\nLIMIT 5;"];
+const PMAX=[[T('সব পণ্য ব্র্যান্ড ও ক্যাটাগরির নামসহ, ১২টা সারি।','All products with brand and category names, 12 rows.'),0],[T('নতুন সারি watch_id 13, দাম 4500, স্টক 5।','A new row, watch_id 13, price 4500, stock 5.'),0],[T('দাম 4800, স্টক 6 হয়ে গেছে।','Price is now 4800, stock 6.'),0],[T('stock_now 5, ওয়ারেন্টি Active, শেষ তারিখ ১ বছর পরে। watch বা warranty-তে আমরা কিছু লিখিনি, ট্রিগার করেছে।','stock_now 5, warranty Active, ending a year later. We never wrote to watch or warranty; the triggers did.'),0],[T('paid 2000, due 2800, payment_status <b>Partial</b>।','paid 2000, due 2800, payment_status <b>Partial</b>.'),0],[T('৫টাই error দেয়: #1062 Duplicate entry, #1644 Not enough stock, #1451 foreign key fails, #4025 CONSTRAINT failed, #1062 Duplicate phone। এটাই দেখানোর বিষয়: ডেটাবেস নিজেই ভুল আটকায়।','All five fail: #1062 Duplicate entry, #1644 Not enough stock, #1451 foreign key fails, #4025 CONSTRAINT failed, #1062 duplicate phone. That is the point: the database stops bad data itself.'),1],[T('stock_now আবার 6, ওয়ারেন্টি <b>Void</b>, refund 2000।','stock_now back to 6, warranty <b>Void</b>, refund 2000.'),0],[T('প্রথমে সারি দেখা যায়, DELETE-এর পর rows_left = 0।','The row appears, then after DELETE rows_left = 0.'),0],[T('সেরা ৫ ঘড়ি, পরিমাণ ও আয়সহ।','Top 5 watches with units and revenue.'),0]];
+const PMAT=[T('Read: সব পণ্য দেখা','Read: list all products'),T('Create: নতুন পণ্য যোগ','Create: add a product'),T('Update: দাম ও স্টক বদল','Update: change price and stock'),T('বিক্রি: TRANSACTION + ট্রিগার','Sell it: TRANSACTION + triggers'),T('পেমেন্ট: ট্রিগার স্ট্যাটাস বসায়','Payment: trigger sets the status'),T('ডেটাবেস নিজেকে রক্ষা করে (প্রতিটা লাইন আলাদা চালান)','The database protects itself (run each one alone)'),T('রিটার্ন: স্টক ফেরত, ওয়ারেন্টি Void','Return: stock back, warranty void'),T('Delete: পণ্য মোছা','Delete: remove a product'),T('রিপোর্ট: সেরা ৫ ঘড়ি','Report: top 5 watches')];
+document.getElementById('pmalist').innerHTML=PMA.map((p,i)=>`<div class="q"><div><h4>${T('ধাপ','Step')} ${i+1}: ${PMAT[i]}</h4><pre>${hl(p)}</pre></div><div><p class="when">${T('যা দেখবেন:','What you\'ll see:')}</p><div class="res${PMAX[i][1]?' bad':''}">${PMAX[i][0]}</div></div></div>`).join('');
+document.querySelectorAll('#pmalist pre,#qlist pre').forEach(pre=>{const w=document.createElement('div');w.className='cw';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);const b=document.createElement('button');b.type='button';b.className='cp';b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.innerText);b.textContent='✓ Copied'}catch(e){const r=document.createRange();r.selectNodeContents(pre);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);b.textContent='Ctrl+C'}setTimeout(()=>b.textContent='Copy',1600)};w.appendChild(b)});
+const QA=[[T('TRANSACTION কেন?','Why a TRANSACTION?'),T('বিক্রয়ে ৩টা টেবিলে লেখা হয়। মাঝপথে ভুল হলে ROLLBACK, তাই অর্ধেক ইনভয়েস বা টাকা ছাড়া বিক্রি থাকে না।','A sale writes to 3 tables. An error midway rolls back, so there is never half an invoice.')],
+[T('ট্রিগার কেন, PHP-তে কেন না?','Why triggers instead of PHP?'),T('নিয়ম ডেটাবেসের ভেতরে থাকে, তাই phpMyAdmin বা অন্য যেকোনো অ্যাপ থেকে ডেটা ঢুকলেও স্টক আর ওয়ারেন্টি ঠিক থাকে।','The rules live in the database, so stock and warranty stay right whatever inserts the data.')],
+[T('ভিউ কেন?','Why views?'),T('বকেয়ার মতো হিসাব একবার লিখে বারবার ব্যবহার; আলাদা কলামে রাখলে ভুল হতে পারত।','Write a calculation like dues once and reuse it; a stored column could go wrong.')],
+[T('FOREIGN KEY কী করে?','What do the FOREIGN KEYs do?'),T('অস্তিত্বহীন ব্র্যান্ড বা কাস্টমার দেওয়া যায় না, আর ব্যবহৃত ব্র্যান্ড / ঘড়ি মোছা যায় না (ERROR 1451)।','You can\'t point to a brand or customer that doesn\'t exist, or delete one in use (ERROR 1451).')],
+[T('SQL injection কীভাবে আটকানো?','How is SQL injection stopped?'),T('সব query prepared statement: মান <code>?</code> দিয়ে আলাদা পাঠানো হয়, SQL-এর সাথে জোড়া লাগে না।','Every query is a prepared statement: values go separately as <code>?</code>, never glued into the SQL.')],
+[T('কয়টা টেবিল, normalization?','How many tables, normalized?'),T('১৪টা টেবিল, 3NF পর্যন্ত: ব্র্যান্ড, ক্যাটাগরি, কাস্টমার আলাদা টেবিলে, আইডি দিয়ে যুক্ত।','14 tables, up to 3NF: brands, categories and customers in their own tables, linked by id.')],
+[T('JSON / jQuery আছে?','Any JSON / jQuery?'),T('না। সব ডেটা MySQL টেবিলে SQL দিয়ে। jQuery নেই।','No. All data is in MySQL tables through SQL. No jQuery.')],
+[T('এই query কোথায় দেখা যায়?','Where can I see these queries?'),T('অ্যাপের প্রতিটা পেজে SQL বাটন, Database & SQL পেজ, আর <code>database/queries.sql</code> ফাইল।','The SQL button on every page, the Database & SQL page, and <code>database/queries.sql</code>.')]];
+document.getElementById('qa').innerHTML=QA.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
 const feat=[
  [T('ড্যাশবোর্ড','Dashboard'),T('আজ ও মাসের বিক্রয়, স্টক মূল্য, বকেয়া, কম স্টক, ১৪ দিনের চার্ট, সেরা ৫ ঘড়ি','Today/month sales, stock value, dues, low stock, 14-day chart, top 5 watches')],
  [T('ইনভেন্টরি','Inventory'),T('ঘড়ি, ব্র্যান্ড, ক্যাটাগরি যোগ / এডিট / ডিলিট, ছবি','Add / edit / delete watches, brands, categories, photos')],

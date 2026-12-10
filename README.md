@@ -18,6 +18,7 @@ Offline package for XAMPP (with START_WatchShop.bat): [WatchShop_Group08_XAMPP.z
 
 Quick guide (Bangla): [docs/WatchShop_Guide_Bangla.pdf](docs/WatchShop_Guide_Bangla.pdf)
 Quick guide (web page, Bangla/English): https://mdroman0.github.io/watchshop-dbms/docs/guide.html
+CRUD demo script for phpMyAdmin: [database/demo_phpmyadmin.sql](database/demo_phpmyadmin.sql)
 
 Database name: watch_business_db
 
