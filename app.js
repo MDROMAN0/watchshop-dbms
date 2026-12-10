@@ -230,7 +230,7 @@ function dashboard() {
     FROM watch w JOIN brand b ON b.brand_id = w.brand_id
     LEFT JOIN sale_item si ON si.watch_id = w.watch_id
     GROUP BY w.watch_id ORDER BY sold DESC, w.sale_price DESC LIMIT 5`);
-  const low = rows('/* Low-stock alert (view v_low_stock) */ SELECT * FROM v_low_stock ORDER BY stock_qty');
+  const low = rows('/* Low-stock alert (view v_low_stock + photo from watch) */ SELECT v.*, w.image FROM v_low_stock v JOIN watch w ON w.watch_id = v.watch_id ORDER BY v.stock_qty');
   const recent = rows('/* Recent sales (view v_sale_summary) */ SELECT * FROM v_sale_summary ORDER BY sale_date DESC LIMIT 6');
   const days = [...Array(14)].map((_, i) => daysAgo(13 - i));
   const hr = new Date().getHours(), greet = hr < 12 ? ['Good morning', 'শুভ সকাল'] : hr < 17 ? ['Good afternoon', 'শুভ অপরাহ্ন'] : ['Good evening', 'শুভ সন্ধ্যা'];

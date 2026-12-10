@@ -25,7 +25,7 @@ $best = rows('/* Best sellers: units sold per watch (LEFT JOIN keeps unsold watc
   LEFT JOIN sale_item si ON si.watch_id = w.watch_id
   GROUP BY w.watch_id ORDER BY sold DESC, w.sale_price DESC LIMIT 5');
 
-$low = rows('/* Low-stock alert (view v_low_stock) */ SELECT * FROM v_low_stock ORDER BY stock_qty');
+$low = rows('/* Low-stock alert (view v_low_stock + photo from watch) */ SELECT v.*, w.image FROM v_low_stock v JOIN watch w ON w.watch_id = v.watch_id ORDER BY v.stock_qty');
 $recent = rows('/* Recent sales (view v_sale_summary) */ SELECT * FROM v_sale_summary ORDER BY sale_date DESC LIMIT 6');
 
 page_top(L('Dashboard', 'ড্যাশবোর্ড'));
