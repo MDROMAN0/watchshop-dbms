@@ -17,6 +17,7 @@ PHP + MySQL source (XAMPP): [php/](php/)
 Offline package for XAMPP (with START_WatchShop.bat): [WatchShop_Group08_XAMPP.zip](WatchShop_Group08_XAMPP.zip)
 
 Quick guide (Bangla): [docs/WatchShop_Guide_Bangla.pdf](docs/WatchShop_Guide_Bangla.pdf)
+Quick guide (web page, Bangla/English): https://mdroman0.github.io/watchshop-dbms/docs/guide.html
 
 Database name: watch_business_db
 

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WatchShop Quick Guide</title>
+<meta name="claude:search" content="A bilingual Bangla and English quick guide for the WatchShop watch store database system. It shows how to start the app on XAMPP, the logins, and an eight-station route of how data enters MySQL tables with the trigger that fires at each step. Includes features, limits, a five-minute demo script and troubleshooting, with language and dark mode toggles.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter+Tight:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — a lab hand-out a teacher reads
+   IDEA a watch movement: data passes station to station like gears, each trigger a jewel
+   PICTURE the 8-station route of one sale's data with the table + trigger at each stop
+   COLOUR night-blue band #0f2a44, white, brass #c9962b for triggers, coral #e4572e for blocks
+   TYPE Inter Tight display + Hind Siliguri / Inter text
+   LAYOUT title + run card on the band, route full width below; phone stacks the stations */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#0d1b2a,#e8eef5);--mut:light-dark(#22303f,#c3cfdb);--band:light-dark(#0f2a44,#0a1d30);--line:light-dark(#d6dee7,#24384d);--card:light-dark(#f4f7fa,#112233);--brass:light-dark(#9a6f12,#e2b54f);--coral:light-dark(#c4421f,#ff7f5c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Siliguri","Inter",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body{font-family:"Inter","Hind Siliguri",system-ui,sans-serif;font-size:16px}
+html[lang=bn] .en,html[lang=en] .bn{display:none!important}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.brand{font:700 18px "Inter Tight",sans-serif}
+.tg{display:flex;gap:8px}
+.tg button{font:600 14px "Inter",sans-serif;color:#fff;background:transparent;border:1px solid #ffffff66;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer}
+.tg button:hover{background:#ffffff1a}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+h1{font:700 clamp(32px,5vw,50px)/1.08 "Inter Tight","Hind Siliguri",sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.lead{font-size:18px;color:#d5e1ee;margin:0;max-width:60ch}
+.sub{color:#9fb6cc;font-size:15px;margin:10px 0 0}
+.run{background:#ffffff12;border:1px solid #ffffff2e;border-radius:14px;padding:18px 20px}
+.run h3{margin:0 0 8px;font:700 17px "Inter Tight","Hind Siliguri",sans-serif}
+.run ol{margin:0;padding-left:20px}
+.run li{margin:4px 0}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+.top code{background:#ffffff1f;border-color:#ffffff33;color:#fff}
+.login{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin-top:12px;font-size:15px}
+.login b{white-space:nowrap}
+h2{font:700 clamp(24px,3vw,32px)/1.15 "Inter Tight","Hind Siliguri",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.note{color:var(--mut);margin:0 0 22px;max-width:75ch}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:st}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;counter-increment:st}
+.st::before{content:counter(st);position:absolute;top:-12px;left:14px;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:700 14px/28px "Inter",sans-serif;text-align:center;border:2px solid var(--bg)}
+.st:not(:nth-child(4n)):not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:14px;height:2px;background:var(--brass)}
+.st h3{margin:8px 0 6px;font:700 17px/1.25 "Inter Tight","Hind Siliguri",sans-serif}
+.st p{margin:0 0 10px;font-size:15px;color:var(--mut)}
+.tb{display:flex;flex-wrap:wrap;gap:6px}
+.tb span{font:600 12.5px/1 ui-monospace,Consolas,monospace;padding:6px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.tb .tr{color:var(--brass);border-color:color-mix(in srgb,var(--brass) 45%,transparent)}
+.tb .no{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 45%,transparent)}
+.who{font-size:13.5px;color:var(--mut);margin-top:10px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:14px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td:first-child{font-weight:600;white-space:nowrap}
+ul.x{margin:0;padding-left:20px}
+ul.x li{margin:5px 0}
+ol.demo{margin:0;padding-left:22px}
+ol.demo li{margin:7px 0}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.links a{color:var(--brass);font-weight:600;overflow-wrap:anywhere}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:900px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.route{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div class="bar">
+    <div class="brand">WatchShop · CSE311L Group 08</div>
+    <div class="tg"><button id="langBtn" type="button">English</button><button id="themeBtn" type="button" aria-label="theme">🌙</button></div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1><span class="bn">WatchShop কুইক গাইড: সিস্টেম কীভাবে চলে</span><span class="en">WatchShop quick guide: how the system works</span></h1>
+      <p class="lead"><span class="bn">ঘড়ির দোকানের ম্যানেজমেন্ট সিস্টেম। PHP + MySQL (XAMPP), ডেটাবেস <code>watch_business_db</code>, phpMyAdmin-এ দেখা যায়। সব ডেটা SQL দিয়েই টেবিলে ঢোকে; প্রতিটা পেজের নিচে ডানে <b>SQL</b> বাটনে ওই পেজের আসল query দেখা যায়।</span><span class="en">A watch store management system. PHP + MySQL on XAMPP, database <code>watch_business_db</code>, visible in phpMyAdmin. All data goes into tables through SQL; the <b>SQL</b> button at the bottom right of every page shows that page's real queries.</span></p>
+      <p class="sub">Md Roman · Anika Nower Nihan · Farhan Shahriar · Ashiqur Rahman — NSU, Section 3</p>
+    </div>
+    <div class="run">
+      <h3><span class="bn">চালু করুন (অফলাইন)</span><span class="en">Run it (offline)</span></h3>
+      <ol>
+        <li><span class="bn"><code>START_WatchShop.bat</code>-এ ডাবল ক্লিক</span><span class="en">Double-click <code>START_WatchShop.bat</code></span></li>
+        <li><span class="bn">ব্রাউজারে নিজেই খুলবে:</span><span class="en">It opens by itself:</span> <code>localhost/watchshop</code></li>
+        <li><span class="bn">কাজ শেষে <code>STOP_WatchShop.bat</code> (MySQL ঠিকভাবে বন্ধ হয়)</span><span class="en">When done, <code>STOP_WatchShop.bat</code> (shuts MySQL down cleanly)</span></li>
+      </ol>
+      <div class="login"><b>Admin</b><span>admin@watchshop.com / admin123</span><b>Sales</b><span>sales@watchshop.com / sales123</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2><span class="bn">পুরো প্রসেস: ডেটা কীভাবে ঢোকে</span><span class="en">The full process: how data gets in</span></h2>
+  <p class="note"><span class="bn">একটা ঘড়ি সাপ্লায়ার থেকে আসা থেকে রিপোর্ট পর্যন্ত। প্রতিটা ধাপে কোন টেবিলে সারি ঢোকে আর কোন ট্রিগার নিজে থেকে চলে।</span><span class="en">One watch, from the supplier to the reports. At each step: which table gets a row and which trigger runs on its own.</span></p>
+  <div class="route" id="route"></div>
+  <div class="key"><span><i style="background:var(--line)"></i><span class="bn">টেবিল</span><span class="en">table</span></span><span><i style="background:var(--brass)"></i><span class="bn">ট্রিগার / ভিউ / TRANSACTION</span><span class="en">trigger / view / TRANSACTION</span></span><span><i style="background:var(--coral)"></i><span class="bn">ডেটাবেস যা আটকায়</span><span class="en">what the database blocks</span></span></div>
+</div></section>
+
+<section class="band alt"><div class="in two">
+  <div>
+    <h2><span class="bn">সিস্টেম যা যা করে</span><span class="en">What it does</span></h2>
+    <div class="scroll"><table><tbody id="feat"></tbody></table></div>
+  </div>
+  <div>
+    <h2><span class="bn">যা করে না</span><span class="en">What it does not do</span></h2>
+    <ul class="x" id="nots"></ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <h2><span class="bn">৫ মিনিটের ডেমো</span><span class="en">5-minute demo</span></h2>
+    <ol class="demo" id="demo"></ol>
+  </div>
+  <div>
+    <h2><span class="bn">ডেটাবেসের পেছনের কাজ</span><span class="en">Behind the scenes</span></h2>
+    <p class="note" style="margin-bottom:10px"><span class="bn">১৪টা টেবিল, ৫টা ট্রিগার, ২টা ভিউ। PRIMARY / FOREIGN KEY, UNIQUE, CHECK, ENUM। সব query কমেন্টসহ <code>database/queries.sql</code>-এ।</span><span class="en">14 tables, 5 triggers, 2 views. PRIMARY / FOREIGN KEY, UNIQUE, CHECK, ENUM. Every query, commented, is in <code>database/queries.sql</code>.</span></p>
+    <div class="scroll"><table><tbody id="db"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="in two">
+  <div>
+    <h2><span class="bn">সমস্যা হলে</span><span class="en">If something goes wrong</span></h2>
+    <div class="scroll"><table><tbody id="fix"></tbody></table></div>
+  </div>
+  <div>
+    <h2>JSON / jQuery?</h2>
+    <p><span class="bn">jQuery একদম নেই। ডেটা JSON-এ রাখা হয় না; সব ডেটা MySQL টেবিলে, SQL দিয়ে (INSERT / UPDATE, TRANSACTION, ট্রিগার)। PHP-তে <code>json_encode</code> শুধু নিচের SQL প্যানেলে query দেখানোর জন্য।</span><span class="en">No jQuery anywhere. No data is stored as JSON; everything lives in MySQL tables through SQL (INSERT / UPDATE, TRANSACTION, triggers). PHP uses <code>json_encode</code> only to show the query log in the SQL panel.</span></p>
+    <p class="links"><span class="bn">অনলাইন ডেমো:</span><span class="en">Live demo:</span> <a href="https://mdroman0.github.io/watchshop-dbms/">mdroman0.github.io/watchshop-dbms</a><br><span class="bn">সোর্স:</span><span class="en">Source:</span> <a href="https://github.com/MDROMAN0/watchshop-dbms">github.com/MDROMAN0/watchshop-dbms</a><br>phpMyAdmin: <code>localhost/phpmyadmin</code></p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">CSE311L Database Systems Lab · Group 08 · North South University · Fall 2026</div></footer>
+
+<script>
+{
+const T=(bn,en)=>`<span class="bn">${bn}</span><span class="en">${en}</span>`;
+const route=[
+ [T('সাপ্লায়ারকে অর্ডার','Order from supplier'),T('অর্ডার Pending থাকে, স্টক এখনো বাড়ে না।','Order stays Pending; stock does not change yet.'),['purchase_order','purchase_item'],['TRANSACTION'],[],'Admin'],
+ [T('মাল হাতে পেলে','Goods received'),T('Received চাপলে প্রতিটা ঘড়ির স্টক নিজে থেকে বাড়ে।','Mark Received and each watch\'s stock rises by itself.'),['watch.stock_qty'],['trg_po_received'],[],'Admin'],
+ [T('কাস্টমার','Customer'),T('নতুন হলে সারি ঢোকে; একই ফোন দুবার হয় না।','New customers get a row; the same phone can\'t repeat.'),['customer'],[],['UNIQUE phone'],'Admin + Sales'],
+ [T('বিক্রয় (ইনভয়েস)','Sale (invoice)'),T('এক TRANSACTION-এ ইনভয়েস + প্রতিটা ঘড়ি। ভুল হলে ROLLBACK, কিছুই সেভ হয় না।','Invoice + each watch in one TRANSACTION. Any error rolls back, nothing is saved.'),['sale','sale_item'],['trg_sale_item_check','trg_sale_item_after'],['UNIQUE serial','stock < qty'],'Admin + Sales'],
+ [T('ওয়ারেন্টি','Warranty'),T('বিক্রয়ের সাথে সাথে ট্রিগার স্টক কমায় আর ওয়ারেন্টি বানায়।','Right after the sale the trigger cuts stock and creates the warranty.'),['warranty'],['trg_sale_item_after'],[],T('অটো','automatic')],
+ [T('টাকা নেওয়া','Payment'),T('প্রতিবার সারি; সেল Paid / Partial / Due হয়। বাকি আসে ভিউ থেকে।','A row each time; the sale becomes Paid / Partial / Due. Dues come from a view.'),['payment'],['trg_payment_after','v_sale_summary'],['amount < 0'],'Admin + Sales'],
+ [T('ফেরত / মেরামত','Return / repair'),T('রিটার্নে স্টক বাড়ে, ওয়ারেন্টি Void। মেরামত ওয়ারেন্টিতে ফ্রি: Received → Ready → Delivered।','A return adds stock back and voids the warranty. Repairs under warranty are free: Received → Ready → Delivered.'),['sale_return','repair'],['trg_return_after'],[],'Admin + Sales'],
+ [T('রিপোর্ট','Reports'),T('কিছু লেখা হয় না; সব JOIN, GROUP BY, SUM দিয়ে এই টেবিলগুলো থেকে।','Nothing is written; everything is JOIN, GROUP BY, SUM over these tables.'),['SELECT'],['v_low_stock'],[],'Admin + Sales']
+];
+document.getElementById('route').innerHTML=route.map(r=>`<div class="st"><h3>${r[0]}</h3><p>${r[1]}</p><div class="tb">${r[2].map(x=>`<span>${x}</span>`).join('')}${r[3].map(x=>`<span class="tr">${x}</span>`).join('')}${r[4].map(x=>`<span class="no">✕ ${x}</span>`).join('')}</div><div class="who">${r[5]}</div></div>`).join('');
+const feat=[
+ [T('ড্যাশবোর্ড','Dashboard'),T('আজ ও মাসের বিক্রয়, স্টক মূল্য, বকেয়া, কম স্টক, ১৪ দিনের চার্ট, সেরা ৫ ঘড়ি','Today/month sales, stock value, dues, low stock, 14-day chart, top 5 watches')],
+ [T('ইনভেন্টরি','Inventory'),T('ঘড়ি, ব্র্যান্ড, ক্যাটাগরি যোগ / এডিট / ডিলিট, ছবি','Add / edit / delete watches, brands, categories, photos')],
+ [T('ক্রয় অর্ডার','Purchase orders'),T('Pending → Received, স্টক নিজে বাড়ে','Pending → Received, stock rises by itself')],
+ [T('বিক্রয়','Sales'),T('একাধিক ঘড়ি, সিরিয়াল, ডিসকাউন্ট, আংশিক পেমেন্ট, প্রিন্ট','Many watches, serials, discount, part payment, print')],
+ [T('ওয়ারেন্টি ও মেরামত','Warranty & repair'),T('সিরিয়াল / ফোন দিয়ে খোঁজা, মেরামত লগ','Search by serial / phone, repair log')],
+ [T('রিপোর্ট','Reports'),T('সেরা দিন, ঘড়ি, কাস্টমার, লাভ, বকেয়া, ধীর স্টক','Best day, watches, customers, profit, dues, slow stock')],
+ [T('রোল','Roles'),T('Admin সব; Sales ইনভেন্টরি, ক্রয়, ইউজার বদলাতে পারে না','Admin all; Sales can\'t change inventory, purchases, users')],
+ ['Database & SQL',T('টেবিল, ট্রিগার, ফরেন কি, read-only কনসোল','Tables, triggers, foreign keys, read-only console')]
+];
+document.getElementById('feat').innerHTML=feat.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+const nots=[T('অনলাইন অর্ডার নেই, শুধু দোকানের স্টাফ ব্যবহার করে','No online orders; shop staff only'),T('আসল পেমেন্ট হয় না, bKash / Nagad / Card শুধু রেকর্ড','No real payments; bKash / Nagad / Card are records only'),T('SMS / ইমেইল যায় না','No SMS / email'),T('আংশিক পরিমাণ রিটার্ন নেই','No partial-quantity returns'),T('ডিসকাউন্ট পুরো ইনভয়েসে','Discount is per invoice only'),T('একটাই দোকান, ব্রাঞ্চ নেই','One shop, no branches'),T('VAT, বেতন, খরচের হিসাব নেই','No VAT, salary or expense accounts'),T('Excel / CSV এক্সপোর্ট নেই','No Excel / CSV export'),T('অনলাইন ডেমোতে PHP চলে না, তাই একই ডেটাবেস ব্রাউজারে SQLite-এ চলে','The live demo can\'t run PHP, so the same database runs in the browser on SQLite')];
+document.getElementById('nots').innerHTML=nots.map(x=>`<li>${x}</li>`).join('');
+const demo=[T('<b>Dashboard</b>: কার্ড, চার্ট, সেরা ঘড়ি','<b>Dashboard</b>: cards, chart, best sellers'),T('<b>New Sale</b>: দুটো ঘড়ি + আংশিক পেমেন্ট → Save। SQL বাটনে TRANSACTION, INSERT, ট্রিগার দেখান','<b>New Sale</b>: two watches + part payment → Save. Show TRANSACTION, INSERT, triggers in the SQL panel'),T('বাকি টাকা নিন → Paid; Return → স্টক বাড়ে','Take the due → Paid; Return → stock goes up'),T('একই সিরিয়াল আবার বিক্রি → UNIQUE আটকায়; ব্যবহৃত ব্র্যান্ড ডিলিট → FOREIGN KEY আটকায়','Sell the same serial again → UNIQUE blocks it; delete a used brand → FOREIGN KEY blocks it'),T('ক্রয় অর্ডার → Received → স্টক বাড়ে','Purchase order → Received → stock rises'),T('সিরিয়াল দিয়ে ওয়ারেন্টি খুঁজে মেরামত লগ','Find a warranty by serial, log a repair'),T('<b>Database & SQL</b> পেজ, তারপর phpMyAdmin-এ একই ডেটা','<b>Database & SQL</b> page, then the same data in phpMyAdmin')];
+document.getElementById('demo').innerHTML=demo.map(x=>`<li>${x}</li>`).join('');
+const db=[['trg_sale_item_check',T('স্টক কম হলে বিক্রি আটকায়','Blocks a sale when stock is short')],['trg_sale_item_after',T('স্টক কমায়, ওয়ারেন্টি বানায়','Cuts stock, creates warranty')],['trg_payment_after',T('Paid / Partial / Due করে','Sets Paid / Partial / Due')],['trg_return_after',T('স্টক বাড়ায়, ওয়ারেন্টি Void','Adds stock, voids warranty')],['trg_po_received',T('অর্ডারের ঘড়ি স্টকে যোগ','Adds ordered watches to stock')],['v_sale_summary',T('মোট, পরিশোধ, বকেয়া','Total, paid, due')],['v_low_stock',T('রিঅর্ডার লেভেলের নিচের ঘড়ি','Watches at or below reorder level')]];
+document.getElementById('db').innerHTML=db.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td></tr>`).join('');
+const fix=[[T('install পেজে চলে যায়','Goes to install page'),T('START_WatchShop.bat আবার চালান; MySQL login না নিলে এটা নিজেই রিপেয়ার করে','Run START_WatchShop.bat again; it repairs MySQL itself if login is refused')],[T('চার্ট খালি','Chart is empty'),T('RESET_Demo_Data.bat (আজকের তারিখে নতুন ডেটা)','RESET_Demo_Data.bat (fresh data with today\'s dates)')],[T('পুরোনো ডিজাইন','Old design shows'),'Ctrl + F5'],[T('লাল মেসেজ','Red message'),T('বাগ না, ডেটাবেসের নিয়ম আটকাচ্ছে; কারণ মেসেজেই লেখা','Not a bug: a database rule blocked it; the reason is in the message')]];
+document.getElementById('fix').innerHTML=fix.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+const root=document.documentElement,lb=document.getElementById('langBtn'),tb=document.getElementById('themeBtn');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const setLang=l=>{root.lang=l;lb.textContent=l==='bn'?'English':'বাংলা';put('ws_lang',l)};
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const setTheme=t=>{root.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';put('ws_theme',t)};
+setLang(get('ws_lang')||'bn');
+const st=get('ws_theme');if(st)setTheme(st);else tb.textContent=isDark()?'☀️':'🌙';
+lb.onclick=()=>setLang(root.lang==='bn'?'en':'bn');
+tb.onclick=()=>setTheme(isDark()?'light':'dark');
+}
+</script>
+</body>
+</html>
